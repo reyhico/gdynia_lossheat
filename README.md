@@ -1,0 +1,1 @@
+# gdynia_lossheat
