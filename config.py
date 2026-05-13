@@ -1,0 +1,33 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+SOURCES_DIR = BASE_DIR / "sources"
+NALOTY_DIR = SOURCES_DIR / "naloty"
+BUILDINGS_DIR = SOURCES_DIR / "buildings"
+BOUNDARIES_DIR = SOURCES_DIR / "boundaries"
+CHEB_DIR = SOURCES_DIR / "cheb"
+BDOT10K_DIR = SOURCES_DIR / "bdot10k"
+OSM_DIR = SOURCES_DIR / "osm"
+GDYNIA_OPEN_DATA_DIR = SOURCES_DIR / "gdynia_open_data"
+METADATA_DIR = SOURCES_DIR / "metadata"
+DATA_INTERIM = BASE_DIR / "data_interim"
+DATA_PROCESSED = BASE_DIR / "data_processed"
+OUTPUTS = BASE_DIR / "outputs"
+FIGURES = BASE_DIR / "figures"
+REPORTS = BASE_DIR / "reports"
+
+NALOTY_ZIP = SOURCES_DIR / "naloty" / "Naloty.zip"
+BUDYNKI_GEOJSON = SOURCES_DIR / "buildings" / "budynki.geojson"
+DZIELNICE_DIR = SOURCES_DIR / "boundaries" / "Dzielnice_Gdyni"
+
+CRS_WEB_MERCATOR = "EPSG:3857"
+CRS_WGS84 = "EPSG:4326"
+CRS_POLAND_1992 = "EPSG:2180"
+CRS_CS2000_ZONE6 = "EPSG:2177"
+
+THERMAL_FLIGHT_YEAR = 2021
+PREFERRED_EXTERNAL_YEAR = 2021
+
+def ensure_directories() -> None:
+    for p in [SOURCES_DIR,NALOTY_DIR,BUILDINGS_DIR,BOUNDARIES_DIR,CHEB_DIR,BDOT10K_DIR,OSM_DIR,GDYNIA_OPEN_DATA_DIR,METADATA_DIR,DATA_INTERIM,DATA_PROCESSED,OUTPUTS,FIGURES,REPORTS]:
+        p.mkdir(parents=True, exist_ok=True)
